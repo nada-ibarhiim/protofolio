@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nada Ibrahim Sayed</title>
+  <meta name="description" content="Nada Ibrahim Sayed: Computer Science student (AI major) in Suez, Egypt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="logo" href="#home"></a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="actions">
+      <button class="round" id="themeBtn" type="button">🌙</button>
+      <button class="round" id="searchBtn" aria-label="Search (press /)"></button>
+      <a class="pill resume" id="resumeBtn"></a>
+      <button class="round soft menu" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"></button>
+    </div>
+  </header>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="rain" id="rain" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="greet"></p>
+        <h1></h1>
+        <div class="roles">
+          <a class="chip-round amber" href="#skills" aria-label="See skills"></a>
+          <button class="chip-role" id="roleChip"></button>
+          <a class="chip-round cyan" href="#projects" aria-label="See projects"></a>
+        </div>
+        <p class="tagline"></p>
+      </div>
+      <div class="core-stage" id="coreStage">
+        <button class="eyes" id="coreBtn" aria-label="Open the eyes and reveal my photo" aria-haspopup="dialog">
+          <span class="eye"><i class="pupil"></i><i class="lid"></i></span>
+          <span class="eye"><i class="pupil"></i><i class="lid"></i></span>
+        </button>
+        <button class="core-hint" id="coreHint" type="button" tabindex="-1" aria-hidden="true">👀 Psst… wake me up, meet the human</button>
+      </div>
+    </section>
+
+    <section class="band first" id="about">
+      <h2>About Me</h2>
+      <p class="sub" id="aboutTitle"></p>
+      <div class="about">
+        <div class="card bio" id="bio"></div>
+        <ul class="card facts" id="facts"></ul>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <h2>Projects</h2>
+      <p class="sub">Things I have built.</p>
+      <div class="filters" data-for="projects"></div>
+      <div class="grid" id="projectsList"></div>
+    </section>
+
+    <section class="band" id="certificates">
+      <h2>Certificates</h2>
+      <p class="sub">Courses and credentials.</p>
+      <div class="grid three" id="certificatesList"></div>
+    </section>
+
+    <section class="block" id="skills">
+      <h2>Skills</h2>
+      <p class="sub">The languages and tools I work with.</p>
+      <div class="skills" id="skillsList"></div>
+    </section>
+
+    <section class="band" id="experience">
+      <h2>Experience</h2>
+      <p class="sub">Leadership, activities and education.</p>
+      <div class="filters" data-for="experience"></div>
+      <ol class="timeline" id="experienceList"></ol>
+    </section>
+
+    <section class="block" id="articles">
+      <h2>Articles</h2>
+      <p class="sub">Notes and articles.</p>
+      <div class="grid three" id="articlesList"></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+
+    <section class="contact" id="contact">
+      <div class="contact-card">
+        <h2>Hard problems. Wild ideas. All welcome.</h2>
+        <p class="sub">Send them over. We'll architect it together.</p>
+        <div class="contact-btns" id="contactBtns"></div>
+        <form class="form" id="form" novalidate>
+          <label>Name<input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="80"><small></small></label>
+          <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120"><small></small></label>
+          <label class="wide">Message<textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="1500"></textarea><small></small></label>
+          <button class="cta wide" id="sendBtn">Send message</button>
+          <p class="status wide" id="formStatus" role="status"></p>
+        </form>
+        <div class="socials" id="socials"></div>
+        <p class="signature" id="signature"></p>
+        <p class="legal"><span>Built with curiosity, clean code &amp; coffee.</span><span id="rights"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab round" id="fab" aria-label="Quick contact" aria-expanded="false" aria-controls="quick"></button>
+  <div class="quick glass" id="quick" hidden></div>
+
+  <dialog class="reveal" id="reveal" aria-label="Profile">
+    <canvas id="burst" aria-hidden="true"></canvas>
+    <div class="holo">
+      <div class="frame">
+        <div class="slices" id="slices" role="img" aria-label="Portrait"></div>
+        <i class="scan"></i>
+      </div>
+      <h3 id="revealName"></h3>
+      <p id="revealRole"></p>
+      <ul id="revealFacts"></ul>
+      <div class="holo-btns">
+        <button class="ghost" id="closeReveal">Close</button>
+        <label class="ghost try" id="tryPhoto">Preview your photo<input type="file" accept="image/*" hidden></label>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="palette glass" id="palette" aria-label="Search">
+    <input id="query" type="search" placeholder="Search projects, skills, articles" aria-label="Search the site" autocomplete="off">
+    <ul id="results"></ul>
+  </dialog>
+
+  <dialog class="note glass" id="note">
+    <img id="noteImg" alt="" hidden><h3></h3><p></p><div class="card-btns" id="noteExtra"></div>
+    <form method="dialog"><button class="ghost">Close</button></form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/eyes.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/portrait.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
